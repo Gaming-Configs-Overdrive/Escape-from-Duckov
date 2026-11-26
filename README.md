@@ -1,77 +1,26 @@
-# Game Config Skeleton
+# Escape from Duckov
 
-> [Deutsche Readme Version hier](./README.de.md)
+[Deutsch](README.de.md)
 
-<!-- TEMPLATE START -->
+The [game manifest](game.yml) lists 15 mods found under `Duckov_Data/Mods`, with their original Steam Workshop pages. A local Vortex deployment record accounts for five of those mods. The inventory shows which mods were present. The enabled mods, load order and game version could not be verified.
 
-Template repository for game configs and mod packs of the
-[Gaming-Configs-Overdrive](https://github.com/Gaming-Configs-Overdrive) org. Each
-game repo describes its config files and mods in `game.yml`; the build validates
-it and packs release ZIPs, the installer `gco-install` applies them.
+A separate MelonLoader folder was present. It is outside the native mod inventory, and there was no evidence that the game loaded it.
 
-## Features
+## Set up the mods
 
-- One manifest per game: [`game.yml`](./game.yml), validated against [`schema/game.schema.json`](./schema/game.schema.json).
-- Plain Node build (`npm run build`), no bundler.
-- Release ZIPs with checksums (`SHA256SUMS`) and a `MODS.md` mod list.
-- `fullrelease.zip` ships the installer `gco-install` (added by the release workflow).
-- Thin CI callers for the org's reusable workflows (lint, release, pages, template sync).
+1. For a Steam installation, subscribe to the chosen items using the links in [`game.yml`](game.yml) or `dist/MODS.md`. The local copy with `Duckov.exe` had no matching Steam installation manifest.
+2. For a manual installation, follow each author's instructions. The game's [modding guide](https://github.com/xvrsl/duckov_modding/blob/main/README_EN.md) documents the native `Duckov_Data/Mods` directory and the format the game reads.
+3. Open **Mods** in the main menu to select what to enable. Start with a few inventory or quest aids on a test save, then check the other mods and their dependencies individually.
 
-## Getting Started
+## Build the mod list
 
-1. Create a repo with "Use this template" and clone it.
-2. Replace this `README.md` with `README.template.md` and customize it (also `README.de.md`).
-3. Install dependencies (Node 24, see `.nvmrc`):
-   ```bash
-   npm install
-   ```
-4. Edit `game.yml` (see [docs/GAME_MANIFEST.md](./docs/GAME_MANIFEST.md)).
-5. Add config files in `configs/` and bundled mods in `mods/<mod-id>/` (paths relative to the game root).
-6. Write documentation in `docs/`.
-7. Validate and build:
-   ```bash
-   npm run validate
-   npm run build
-   ```
-8. Add a `## [x.y.z]` section to `CHANGELOG.md`; a push to `main` releases it.
+Run these commands with Node.js 24.
 
-## Build Output (`dist/`)
+```sh
+npm ci
+npm run validate
+npm test
+npm run build
+```
 
-| File              | Content                                                                 |
-| ----------------- | ----------------------------------------------------------------------- |
-| `config.zip`      | Contents of `configs/` for manual installation.                         |
-| `modpack.zip`     | All bundled mods merged, relative to the game root.                     |
-| `fullrelease.zip` | `game.yml`, `configs/`, `mods/`, `docs/` (+ installer in releases).     |
-| `MODS.md`         | All mods with version, source, license; `link` mods must be downloaded. |
-| `SHA256SUMS`      | Checksums in `sha256sum` format.                                        |
-
-## Installing a Release
-
-1. Download and extract `fullrelease.zip` from the releases.
-2. Run `install.bat` (Windows) or `install.sh` (Linux), or call the installer directly:
-   ```bash
-   gco-install install --variant <variant> --dry-run
-   gco-install install --variant <variant>
-   ```
-3. Undo with `gco-install restore`.
-
-## Folder Structure
-
-- `configs/`: Game config files referenced by `game.yml`.
-- `mods/`: Bundled mods, `mods/<mod-id>/<path relative to game root>`.
-- `docs/`: Documentation; [ARCHITECTURE.md](./docs/ARCHITECTURE.md) is the shared contract, [GAME_MANIFEST.md](./docs/GAME_MANIFEST.md) the manifest reference.
-- `schema/`: JSON schema for `game.yml`.
-- `scripts/`: Build and validation scripts.
-- `test/`: Tests (`npm test`).
-
-## Additional Notes
-
-- You can provide README files in multiple languages by following the format `README.[tld].md`, where `[tld]` is the language code (e.g., `README.de.md` for German).
-- Please ensure that all language-specific READMEs are linked in the main `README.md` file.
-- `npm run format` formats all files with Prettier.
-
-<!-- TEMPLATE END -->
-
-## License
-
-MIT
+The build writes `dist/MODS.md` and includes the manifest in `dist/fullrelease.zip`. Download the mods from their original sources.

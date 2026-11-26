@@ -8,6 +8,11 @@ This file is based on the Semver-Model ('Added', 'Changed', 'Removed')
 
 ## [Unreleased]
 
+### Added
+
+- Record 15 local Duckov mods with their original Steam Workshop pages.
+- Document Steam Workshop and manual installation in English and German.
+
 ## [2.0.0] - 2026-11-12
 
 ### Changed

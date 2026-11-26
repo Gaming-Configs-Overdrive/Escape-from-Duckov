@@ -1,7 +1,130 @@
 # Game manifest, see docs/GAME_MANIFEST.md and schema/game.schema.json.
 # yaml-language-server: $schema=./schema/game.schema.json
+---
 schema: 1
-id: example-game
-name: Example Game
+id: escape-from-duckov
+name: Escape from Duckov
 online: false
+stores:
+  steam:
+    appid: 3167020
+detect:
+  exe: Duckov.exe
+processes:
+  - Duckov
 files: []
+mods:
+  layout:
+    - Duckov_Data/Mods
+  # Installed inventory sorted by Workshop ID. The load order is unknown.
+  items:
+    - id: workshop-3588386576
+      name: 'Item Value Rarity Display & Search Sounds'
+      source:
+        type: url
+        url: https://steamcommunity.com/sharedfiles/filedetails/?id=3588386576
+      license: See the original Steam Workshop item for terms.
+      distribute: link
+    - id: workshop-3589651647
+      name: 'Show inventory Count'
+      source:
+        type: url
+        url: https://steamcommunity.com/sharedfiles/filedetails/?id=3589651647
+      license: See the original Steam Workshop item for terms.
+      distribute: link
+    - id: workshop-3591372998
+      name: 'MiniMap'
+      source:
+        type: url
+        url: https://steamcommunity.com/sharedfiles/filedetails/?id=3591372998
+      license: See the original Steam Workshop item for terms.
+      distribute: link
+    - id: workshop-3591517959
+      name: '显示任务需求道具 - Show quest item requirements'
+      source:
+        type: url
+        url: https://steamcommunity.com/sharedfiles/filedetails/?id=3591517959
+      license: See the original Steam Workshop item for terms.
+      distribute: link
+    - id: workshop-3591556337
+      name: 'ShowQuestsAreaOnMap-任务显示mod'
+      source:
+        type: url
+        url: https://steamcommunity.com/sharedfiles/filedetails/?id=3591556337
+      license: See the original Steam Workshop item for terms.
+      distribute: link
+    - id: workshop-3591875771
+      name: 'Better Hydration & Energy HUD'
+      source:
+        type: url
+        url: https://steamcommunity.com/sharedfiles/filedetails/?id=3591875771
+      license: See the original Steam Workshop item for terms.
+      distribute: link
+    - id: workshop-3592004817
+      name: '按重量/价值/价重比排序（Sort by weight/value/ratio）'
+      source:
+        type: url
+        url: https://steamcommunity.com/sharedfiles/filedetails/?id=3592004817
+      license: See the original Steam Workshop item for terms.
+      distribute: link
+    - id: workshop-3595207453
+      name: 'MakeTimeQuacker - 快点鸭时间'
+      source:
+        type: url
+        url: https://steamcommunity.com/sharedfiles/filedetails/?id=3595207453
+      license: See the original Steam Workshop item for terms.
+      distribute: link
+    - id: workshop-3600573696
+      name: '后台暂停 PauseInBackground'
+      source:
+        type: url
+        url: https://steamcommunity.com/sharedfiles/filedetails/?id=3600573696
+      license: See the original Steam Workshop item for terms.
+      distribute: link
+    - id: workshop-3701215715
+      name: 'Duckov Item & Quest Tracker'
+      source:
+        type: url
+        url: https://steamcommunity.com/sharedfiles/filedetails/?id=3701215715
+      license: See the original Steam Workshop item for terms.
+      distribute: link
+    - id: workshop-3733197005
+      name: 'Duckov ModLab'
+      version: '2.0'
+      source:
+        type: url
+        url: https://steamcommunity.com/sharedfiles/filedetails/?id=3733197005
+      license: See the original Steam Workshop item for terms.
+      distribute: link
+    - id: workshop-3733258496
+      name: 'Portable Cube Collector'
+      version: '6.0.0'
+      source:
+        type: url
+        url: https://steamcommunity.com/sharedfiles/filedetails/?id=3733258496
+      license: See the original Steam Workshop item for terms.
+      distribute: link
+    - id: workshop-3733310291
+      name: 'Keep Safe On Death'
+      version: '2.0.0'
+      source:
+        type: url
+        url: https://steamcommunity.com/sharedfiles/filedetails/?id=3733310291
+      license: See the original Steam Workshop item for terms.
+      distribute: link
+    - id: workshop-3733323301
+      name: 'Keyprints Recorder'
+      version: '2.0.0'
+      source:
+        type: url
+        url: https://steamcommunity.com/sharedfiles/filedetails/?id=3733323301
+      license: See the original Steam Workshop item for terms.
+      distribute: link
+    - id: workshop-3733352794
+      name: 'Boss Live Map Reborn'
+      version: '4.0.0'
+      source:
+        type: url
+        url: https://steamcommunity.com/sharedfiles/filedetails/?id=3733352794
+      license: See the original Steam Workshop item for terms.
+      distribute: link
