@@ -8,12 +8,12 @@ This file is based on the Semver-Model ('Added', 'Changed', 'Removed')
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-11-26
+
 ### Added
 
-- Document installation of prepared original mod files through Overdrive.
-
-- Record 15 local Duckov mods with their original Steam Workshop pages.
-- Document Steam Workshop and manual installation in English and German.
+- Record 15 Duckov mods with their original Steam Workshop pages.
+- Install and restore prepared files through `gco-install`, then enable the chosen mods in the in-game Mods menu.
 
 ## [2.0.0] - 2026-11-12
 
