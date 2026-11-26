@@ -12,6 +12,17 @@ A separate MelonLoader folder was present. It is outside the native mod inventor
 2. For a manual installation, follow each author's instructions. The game's [modding guide](https://github.com/xvrsl/duckov_modding/blob/main/README_EN.md) documents the native `Duckov_Data/Mods` directory and the format the game reads.
 3. Open **Mods** in the main menu to select what to enable. Start with a few inventory or quest aids on a test save, then check the other mods and their dependencies individually.
 
+## Install prepared mod files
+
+To install the files through Overdrive, copy or extract each original mod folder to `payloads/workshop-<id>/Duckov_Data/Mods/<original-folder>/`. Its `info.ini` belongs inside the original folder. The manifest links each ID to its Workshop item. Use a game directory override if store detection is unavailable.
+
+```powershell
+.\gco-install.exe install --game-dir "<game directory>" --mod-payloads .\payloads --dry-run
+.\gco-install.exe install --game-dir "<game directory>" --mod-payloads .\payloads
+```
+
+The installer copies the prepared files with backups for replacements. Enable the mods you want in the game's **Mods** menu.
+
 ## Build the mod list
 
 Run these commands with Node.js 24.

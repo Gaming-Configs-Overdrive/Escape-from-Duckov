@@ -10,6 +10,8 @@ This file is based on the Semver-Model ('Added', 'Changed', 'Removed')
 
 ### Added
 
+- Document installation of prepared original mod files through Overdrive.
+
 - Record 15 local Duckov mods with their original Steam Workshop pages.
 - Document Steam Workshop and manual installation in English and German.
 
